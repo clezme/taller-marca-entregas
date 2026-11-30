@@ -1,20 +1,91 @@
-<!doctype html><html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow,noarchive"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"><link rel="icon" href="data:,">
-<title>Portal de marca · Taller Marca</title><link rel="stylesheet" href="portal.css"></head><body>
-<header><span class="signature"><i aria-hidden="true"></i>Taller Marca</span><span class="label">Portal de clientes</span></header>
-<main>
-  <section id="arrival" aria-live="polite"><h1>Entrega de marca</h1><p id="arrival-text">Abrí el enlace completo que te compartió el estudio para ver los archivos de tu marca.</p></section>
-  <section id="delivery" hidden>
-    <div class="intro"><div><p class="eyebrow">Biblioteca de marca</p><h1 id="brand"></h1><p id="updated"></p><div class="primary-actions"><button id="all" class="accent">Descargar todo en ZIP</button><button id="manual" hidden>Ver manual de marca</button><a id="manual-read" target="_blank" rel="noopener noreferrer" hidden>Abrir manual PDF</a></div></div><div class="proof" id="proof" hidden><img id="art" alt="Vista del logo de la marca"></div></div>
-    <div class="list-title"><h2>Archivos</h2><span id="count" aria-live="polite"></span></div>
-    <div class="filters"><label>Buscar<input type="search" id="search" placeholder="Nombre, variante o uso"></label><label>Formato<select id="format"><option value="">Todos</option></select></label><label>Variante<select id="variant"><option value="">Todas</option></select></label></div>
-    <div id="files" class="files"></div>
-    <details class="guide"><summary>Qué archivo usar</summary><dl>
-      <dt>SVG</dt><dd>Para sitios web y gráficos vectoriales que deben mantenerse nítidos al cambiar de tamaño.</dd>
-      <dt>PNG y JPG</dt><dd>Para presentaciones, documentos e imágenes de pantalla. El PNG puede tener fondo transparente.</dd>
-      <dt>PDF y EPS</dt><dd>Para enviar a imprenta o colocar arte vectorial en otra pieza. Revisá el modo de color indicado.</dd>
-      <dt>AI</dt><dd>Archivo nativo de Illustrator para trabajar con el arte editable.</dd>
-    </dl></details>
-  </section>
-</main><div id="message" role="status" aria-live="polite" hidden></div><script src="portal.js"></script></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <link rel="icon" href="data:," />
+    <title>Portal de marca · Taller Marca</title>
+    <link rel="stylesheet" href="portal.css" />
+  </head>
+  <body>
+    <header>
+      <span class="signature"><i aria-hidden="true"></i>Taller Marca</span
+      ><span class="label">Portal de clientes</span>
+    </header>
+    <main>
+      <section id="arrival" aria-live="polite">
+        <h1>Entrega de marca</h1>
+        <p id="arrival-text">
+          Abrí el enlace completo que te compartió el estudio para ver los archivos de tu marca.
+        </p>
+      </section>
+      <section id="delivery" hidden>
+        <div class="intro">
+          <div>
+            <p class="eyebrow">Biblioteca de marca</p>
+            <h1 id="brand"></h1>
+            <p id="updated"></p>
+            <div class="primary-actions">
+              <button id="all" class="accent">Descargar todo en ZIP</button
+              ><button id="manual" hidden>Ver manual de marca</button
+              ><a id="manual-read" target="_blank" rel="noopener noreferrer" hidden
+                >Abrir manual PDF</a
+              >
+            </div>
+          </div>
+          <div class="proof" id="proof" hidden>
+            <img id="art" alt="Vista del logo de la marca" />
+          </div>
+        </div>
+        <div class="list-title">
+          <h2>Archivos</h2>
+          <span id="count" aria-live="polite"></span>
+        </div>
+        <div class="filters">
+          <label
+            >Buscar<input type="search" id="search" placeholder="Nombre, variante o uso" /></label
+          ><label
+            >Formato<select id="format">
+              <option value="">Todos</option>
+            </select></label
+          ><label
+            >Variante<select id="variant">
+              <option value="">Todas</option>
+            </select></label
+          >
+        </div>
+        <div id="files" class="files"></div>
+        <details class="guide">
+          <summary>Qué archivo usar</summary>
+          <dl>
+            <dt>SVG</dt>
+            <dd>
+              Para sitios web y gráficos vectoriales que deben mantenerse nítidos al cambiar de
+              tamaño.
+            </dd>
+            <dt>PNG y JPG</dt>
+            <dd>
+              Para presentaciones, documentos e imágenes de pantalla. El PNG puede tener fondo
+              transparente.
+            </dd>
+            <dt>PDF y EPS</dt>
+            <dd>
+              Para enviar a imprenta o colocar arte vectorial en otra pieza. Revisá el modo de color
+              indicado.
+            </dd>
+            <dt>AI</dt>
+            <dd>Archivo nativo de Illustrator para trabajar con el arte editable.</dd>
+          </dl>
+        </details>
+      </section>
+    </main>
+    <div id="message" role="status" aria-live="polite" hidden></div>
+    <script src="portal.js"></script>
+  </body>
+</html>
