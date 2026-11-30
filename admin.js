@@ -97,7 +97,7 @@
   $('#toggle').onclick=()=>run(async()=>{
     const record=await readJSON('manifest');let next;
     if(record.data.paused) next=await actual(record.data);
-    else next={schema:1,paused:true,archive:L.to64(await L.seal(manager,current.id+'/private',L.encoder.encode(JSON.stringify(record.data))))};
+    else next={schema:1,paused:true,publication:record.data.publication || null,archive:L.to64(await L.seal(manager,current.id+'/private',L.encoder.encode(JSON.stringify(record.data))))};
     await writeJSON('manifest',next,record.sha);await loadBrand();note('Cambio guardado. GitHub Pages actualizará el enlace público.');
   });
   form('#identity',async()=>{
