@@ -1,18 +1,115 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https: http://127.0.0.1:*; img-src 'self' data: blob:; base-uri 'none'; object-src 'none'; form-action 'none'">
-<title>Administración de marcas · Taller Marca</title><link rel="stylesheet" href="portal.css"><link rel="icon" href="data:,"></head><body>
-<header><span class="signature"><i aria-hidden="true"></i>Taller Marca</span><span class="label">Estudio</span></header>
-<main class="management"><h1>Administración de marcas</h1><p id="status" role="status" aria-live="polite"></p>
-<form id="login"><h2>Abrir el estudio</h2><label>Archivo de acceso cifrado<input id="kit" type="file" accept=".json" required></label><label>Contraseña del archivo<input type="password" id="password" autocomplete="off" required></label><label>Token de GitHub para este repositorio<input id="github" type="password" autocomplete="off" required></label><p>Usá un token de tu cuenta con permiso de lectura y escritura en Contenidos de este repositorio. Se usa solo durante esta sesión.</p><button>Conectar</button></form>
-<section id="desk" hidden><div class="admin-head"><label>Buscar marca o cliente<input id="brand-search" type="search"></label><label>Marca<select id="brands"></select></label></div>
-<section id="detail" hidden><div class="primary-actions"><a id="preview" target="_blank" rel="noopener noreferrer">Ver como cliente</a><button id="copy">Copiar enlace</button><button id="toggle">Pausar enlace</button></div><p id="stats"></p>
-<form id="identity" class="toolbar"><label>Nombre de la marca<input id="brand-name" required></label><label>Cliente<input id="client-name"></label><button>Guardar datos</button></form>
-<div class="list-title"><h2>Biblioteca</h2><button id="view">Ver cuadrícula</button></div>
-<div class="filters"><label>Grupo<select id="group"></select></label><label>Buscar archivo<input type="search" id="find"></label><label>Formato<select id="file-format"></select></label><label>Versión de color<select id="file-color"></select></label></div>
-<div id="items" class="files"></div>
-<form id="change" hidden><h3 id="edit-title"></h3><label>Nombre del archivo<input id="item-name" required></label><label>Grupo<select id="item-group"></select></label><button>Guardar archivo</button><button id="delete" type="button">Eliminar de la biblioteca</button><button id="close-edit" type="button">Cerrar</button></form>
-<form id="new-group" class="toolbar"><label>Nuevo grupo<input id="group-name" required></label><button>Crear grupo</button></form>
-<form id="uploads"><label>Agregar a<select id="upload-group"></select></label><label class="drop" id="drop">Soltá archivos aquí o elegilos en tu equipo<input id="upload-files" type="file" multiple></label><button>Subir archivos</button></form>
-<details><summary>Comentarios del cliente</summary><form id="relay"><label>Servicio de comentarios HTTPS<input id="endpoint" type="url" placeholder="https://"></label><label>Clave de administración del servicio<input id="relaypass" type="password" autocomplete="off"></label><button>Conectar comentarios</button></form></details>
-</section></section></main><script src="library.js"></script><script src="comments.js"></script><script src="admin.js"></script></body></html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' https: http://127.0.0.1:*; img-src 'self' data: blob:; base-uri 'none'; object-src 'none'; form-action 'none'"
+    />
+    <title>Administración de marcas · Taller Marca</title>
+    <link rel="stylesheet" href="portal.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header>
+      <span class="signature"><i aria-hidden="true"></i>Taller Marca</span
+      ><span class="label">Estudio</span>
+    </header>
+    <main class="management">
+      <h1>Administración de marcas</h1>
+      <p id="status" role="status" aria-live="polite"></p>
+      <form id="login">
+        <h2>Abrir el estudio</h2>
+        <label
+          >Archivo de acceso cifrado<input id="kit" type="file" accept=".json" required /></label
+        ><label
+          >Contraseña del archivo<input
+            type="password"
+            id="password"
+            autocomplete="off"
+            required /></label
+        ><label
+          >Token de GitHub para este repositorio<input
+            id="github"
+            type="password"
+            autocomplete="off"
+            required
+        /></label>
+        <p>
+          Usá un token de tu cuenta con permiso de lectura y escritura en Contenidos de este
+          repositorio. Se usa solo durante esta sesión.
+        </p>
+        <button>Conectar</button>
+      </form>
+      <section id="desk" hidden>
+        <div class="admin-head">
+          <label>Buscar marca o cliente<input id="brand-search" type="search" /></label
+          ><label>Marca<select id="brands"></select></label>
+        </div>
+        <section id="detail" hidden>
+          <div class="primary-actions">
+            <a id="preview" target="_blank" rel="noopener noreferrer">Ver como cliente</a
+            ><button id="copy">Copiar enlace</button><button id="toggle">Pausar enlace</button>
+          </div>
+          <p id="stats"></p>
+          <form id="identity" class="toolbar">
+            <label>Nombre de la marca<input id="brand-name" required /></label
+            ><label>Cliente<input id="client-name" /></label><button>Guardar datos</button>
+          </form>
+          <div class="list-title">
+            <h2>Biblioteca</h2>
+            <button id="view">Ver cuadrícula</button>
+          </div>
+          <div class="filters">
+            <label>Grupo<select id="group"></select></label
+            ><label>Buscar archivo<input type="search" id="find" /></label
+            ><label>Formato<select id="file-format"></select></label
+            ><label>Versión de color<select id="file-color"></select></label>
+          </div>
+          <div id="items" class="files"></div>
+          <form id="change" hidden>
+            <h3 id="edit-title"></h3>
+            <label>Nombre del archivo<input id="item-name" required /></label
+            ><label>Grupo<select id="item-group"></select></label><button>Guardar archivo</button
+            ><button id="delete" type="button">Eliminar de la biblioteca</button
+            ><button id="close-edit" type="button">Cerrar</button>
+          </form>
+          <form id="new-group" class="toolbar">
+            <label>Nuevo grupo<input id="group-name" required /></label><button>Crear grupo</button>
+          </form>
+          <form id="uploads">
+            <label>Agregar a<select id="upload-group"></select></label
+            ><label class="drop" id="drop"
+              >Soltá archivos aquí o elegilos en tu equipo<input
+                id="upload-files"
+                type="file"
+                multiple /></label
+            ><button>Subir archivos</button>
+          </form>
+          <details>
+            <summary>Comentarios del cliente</summary>
+            <form id="relay">
+              <label
+                >Servicio de comentarios HTTPS<input
+                  id="endpoint"
+                  type="url"
+                  placeholder="https://" /></label
+              ><label
+                >Clave de administración del servicio<input
+                  id="relaypass"
+                  type="password"
+                  autocomplete="off" /></label
+              ><button>Conectar comentarios</button>
+            </form>
+          </details>
+        </section>
+      </section>
+    </main>
+    <script src="library.js"></script>
+    <script src="comments.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

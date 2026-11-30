@@ -7,7 +7,12 @@
     list = $('#files');
   const bid = new URLSearchParams(location.search).get('b'),
     keyText = new URLSearchParams(location.hash.slice(1)).get('k');
-  let key, manifest, notice, previewURL, manualURL, group = '';
+  let key,
+    manifest,
+    notice,
+    previewURL,
+    manualURL,
+    group = '';
   const library = window.TallerLibrary;
   function announce(s) {
     const el = $('#message');
@@ -36,7 +41,7 @@
       credentials: 'omit',
       referrerPolicy: 'no-referrer'
     });
-    if (optional && response.status===404) return null;
+    if (optional && response.status === 404) return null;
     if (!response.ok) throw new Error('El archivo todavía no está publicado o fue retirado.');
     const data = new Uint8Array(await response.arrayBuffer());
     if (data.length < 28) throw new Error('El archivo está incompleto.');
@@ -58,7 +63,7 @@
     let n = 0;
     for (const id of f.chunks) {
       if (!/^[a-f\d]{64}$/.test(id)) throw new Error('Índice de entrega incorrecto.');
-      const part = await fetchPlain((f.extra?'e/':'d/') + id + '.bin', id);
+      const part = await fetchPlain((f.extra ? 'e/' : 'd/') + id + '.bin', id);
       parts.push(part);
       n += part.length;
     }
@@ -153,13 +158,18 @@
   function render() {
     const term = $('#search').value.toLocaleLowerCase(),
       format = $('#format').value,
-      variant = $('#variant').value, color = $('#color').value;
+      variant = $('#variant').value,
+      color = $('#color').value;
     const rows = manifest.files.filter(
       (f) =>
         (!format || format === f.format) &&
         (!variant || variant === f.variant) &&
-        (!color || color===f.color) && (!group || group===f.group) &&
-        [f.name, f.path, f.color, f.usage, f.mode, f.group].join(' ').toLocaleLowerCase().includes(term)
+        (!color || color === f.color) &&
+        (!group || group === f.group) &&
+        [f.name, f.path, f.color, f.usage, f.mode, f.group]
+          .join(' ')
+          .toLocaleLowerCase()
+          .includes(term)
     );
     list.textContent = '';
     $('#count').textContent = rows.length + ' de ' + manifest.files.length;
@@ -190,7 +200,8 @@
           announce('Descarga preparada.');
         });
       row.append(el('span', 'ftype', f.format), title, b);
-      if(manifest.relay) window.TallerComments.add(row,{model:manifest,key,bid,file:f.path});
+      if (manifest.relay)
+        window.TallerComments.add(row, { model: manifest, key, bid, file: f.path });
       list.appendChild(row);
     }
   }
@@ -213,38 +224,65 @@
     const bytes = Uint8Array.from(atob(keyText.replace(/-/g, '+').replace(/_/g, '/') + '='), (c) =>
       c.charCodeAt(0)
     );
-    key = await crypto.subtle.importKey('raw', bytes, { name: 'AES-GCM' }, false, ['encrypt','decrypt']);
+    key = await crypto.subtle.importKey('raw', bytes, { name: 'AES-GCM' }, false, [
+      'encrypt',
+      'decrypt'
+    ]);
     $('#arrival-text').textContent = 'Abriendo la entrega de tu marca…';
     const decoded = await fetchPlain('manifest.bin?r=' + Date.now(), 'manifest');
     manifest = JSON.parse(dec.decode(decoded));
-    if(manifest.paused) throw new Error('El estudio pausó este enlace. Podrás usarlo cuando vuelva a activarlo.');
+    if (manifest.paused)
+      throw new Error('El estudio pausó este enlace. Podrás usarlo cuando vuelva a activarlo.');
     if (manifest.schema !== 1 || !Array.isArray(manifest.files))
       throw new Error('Esta entrega necesita otra versión del portal.');
-    const extra = await fetchPlain('overlay.bin?r='+Date.now(),'overlay',true);
-    manifest = library.merge(manifest,extra?JSON.parse(dec.decode(extra)):null);
+    const extra = await fetchPlain('overlay.bin?r=' + Date.now(), 'overlay', true);
+    manifest = library.merge(manifest, extra ? JSON.parse(dec.decode(extra)) : null);
     $('#brand').textContent = manifest.brand;
     document.title = manifest.brand + ' · Portal de marca';
     $('#updated').textContent =
       'Actualizado el ' +
       new Intl.DateTimeFormat('es', { dateStyle: 'long', timeStyle: 'short' }).format(
         new Date(manifest.updated)
-      )+' · '+manifest.updates+' actualizaciones';
-    for(const name of [''].concat(manifest.groups.filter(g=>manifest.files.some(f=>f.group===g)))) {
-      const btn=el('button','',name || 'Todo');btn.type='button';btn.setAttribute('aria-pressed',String(!name));
-      btn.onclick=()=>{group=name;$('#groups').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));render();};
+      ) +
+      ' · ' +
+      manifest.updates +
+      ' actualizaciones';
+    for (const name of [''].concat(
+      manifest.groups.filter((g) => manifest.files.some((f) => f.group === g))
+    )) {
+      const btn = el('button', '', name || 'Todo');
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', String(!name));
+      btn.onclick = () => {
+        group = name;
+        $('#groups')
+          .querySelectorAll('button')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        render();
+      };
       $('#groups').appendChild(btn);
     }
-    $('#view').onclick=()=>{const on=list.classList.toggle('cards');$('#view').setAttribute('aria-pressed',String(on));$('#view').textContent=on?'Ver lista':'Ver cuadrícula';};
+    $('#view').onclick = () => {
+      const on = list.classList.toggle('cards');
+      $('#view').setAttribute('aria-pressed', String(on));
+      $('#view').textContent = on ? 'Ver lista' : 'Ver cuadrícula';
+    };
     options('#format', 'format');
     options('#variant', 'variant');
-    options('#color','color');
+    options('#color', 'color');
     $('#search').oninput = render;
     $('#all').onclick = (e) => action(e.currentTarget, downloadZIP);
     render();
     arrival.hidden = true;
     $('#delivery').hidden = false;
-    const requested=new URLSearchParams(location.search).get('archivo');
-    if(requested){const f=manifest.files.find(x=>x.path===requested);if(f){$('#search').value=f.name;render();}}
+    const requested = new URLSearchParams(location.search).get('archivo');
+    if (requested) {
+      const f = manifest.files.find((x) => x.path === requested);
+      if (f) {
+        $('#search').value = f.name;
+        render();
+      }
+    }
     const manual = manifest.files.find(
       (f) => f.format === 'PDF' && (f.kind === 'manual' || /^manuales\//i.test(f.path))
     );
