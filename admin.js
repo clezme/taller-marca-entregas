@@ -27,7 +27,15 @@
     const res=await fetch(url,opts);
     if(res.status===404 && !data)return null;
     if(!res.ok){const err=new Error(res.status===409 || res.status===422?'La biblioteca cambió. Volvé a cargarla.':'GitHub no pudo completar la operación ('+res.status+').');err.status=res.status;throw err;}
-    const obj=await res.json();return data?{sha:local?obj.sha:obj.content.sha}:{sha:obj.sha,bytes:L.from64(obj.content)};
+    let obj=await res.json();
+    if(data)return {sha:local?obj.sha:obj.content.sha};
+    if(!local){
+      if(!/^[a-f0-9]{40}$/.test(obj.sha))throw new Error('Referencia de Git incorrecta.');
+      const blob=await fetch('https://api.github.com/repos/'+kit.repo+'/git/blobs/'+obj.sha,opts);
+      if(!blob.ok)throw new Error('No se pudo leer el objeto cifrado.');
+      obj=await blob.json();
+    }
+    return {sha:obj.sha,bytes:L.from64(obj.content)};
   }
   const pathFor=n=>'b/'+current.id+'/'+n+'.bin';
   const readJSON=async(name,k=key)=>{
