@@ -2,7 +2,7 @@
   'use strict';
   const $=s=>document.querySelector(s),enc=new TextEncoder(),dec=new TextDecoder(),arrival=$('#arrival'),list=$('#files');
   const bid=new URLSearchParams(location.search).get('b'),keyText=new URLSearchParams(location.hash.slice(1)).get('k');
-  let key,manifest,notice,previewURL;
+  let key,manifest,notice,previewURL,manualURL;
   function announce(s){const el=$('#message');clearTimeout(notice);el.hidden=!s;el.textContent=s;if(s)notice=setTimeout(()=>{el.hidden=true;},6500);}
   function el(name,cls,txt){const element=document.createElement(name);if(cls)element.className=cls;if(txt!==undefined)element.textContent=txt;return element;}
   function size(n){return n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';}
@@ -60,10 +60,14 @@
     $('#updated').textContent='Actualizado el '+new Intl.DateTimeFormat('es',{dateStyle:'long',timeStyle:'short'}).format(new Date(manifest.updated));
     options('#format','format');options('#variant','variant');$('#search').oninput=render;$('#all').onclick=e=>action(e.currentTarget,downloadZIP);
     render();arrival.hidden=true;$('#delivery').hidden=false;
+    const manual=manifest.files.find(f=>f.format==='PDF' && (f.kind==='manual' || /^manuales\//i.test(f.path)));
+    if(manual){const button=$('#manual'),link=$('#manual-read');button.hidden=false;button.onclick=()=>action(button,async()=>{
+      manualURL=URL.createObjectURL(new Blob(await fileParts(manual),{type:'application/pdf'}));link.href=manualURL;link.hidden=false;button.hidden=true;link.focus();announce('Manual listo para abrir.');
+    });}
     const images=manifest.files.filter(f=>f.format==='PNG' && f.bytes<5000000);
     const pic=images.find(f=>/original|color/i.test(f.color)) || images[0];
     if(pic)try{previewURL=URL.createObjectURL(new Blob(await fileParts(pic),{type:'image/png'}));$('#art').src=previewURL;$('#proof').hidden=false;}catch(_){}
   }
   open().catch(e=>{$('#arrival-text').textContent=e.name==='OperationError'?'La clave no abre esta entrega. Pedile al estudio el enlace completo.':e.message;});
-  window.addEventListener('pagehide',()=>{if(previewURL)URL.revokeObjectURL(previewURL);});
+  window.addEventListener('pagehide',()=>{if(previewURL)URL.revokeObjectURL(previewURL);if(manualURL)URL.revokeObjectURL(manualURL);});
 })();
