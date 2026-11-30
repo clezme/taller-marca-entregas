@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex,nofollow,noarchive" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self' https: http://127.0.0.1:*; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <link rel="icon" href="data:," />
     <title>Portal de marca · Taller Marca</title>
@@ -45,8 +45,10 @@
         </div>
         <div class="list-title">
           <h2>Archivos</h2>
+          <button id="view" aria-pressed="false">Ver cuadrícula</button>
           <span id="count" aria-live="polite"></span>
         </div>
+        <nav id="groups" aria-label="Secciones de la marca" class="primary-actions"></nav>
         <div class="filters">
           <label
             >Buscar<input type="search" id="search" placeholder="Nombre, variante o uso" /></label
@@ -58,7 +60,7 @@
             >Variante<select id="variant">
               <option value="">Todas</option>
             </select></label
-          >
+          ><label>Versión de color<select id="color"><option value="">Todas</option></select></label>
         </div>
         <div id="files" class="files"></div>
         <details class="guide">
@@ -86,6 +88,8 @@
       </section>
     </main>
     <div id="message" role="status" aria-live="polite" hidden></div>
+    <script src="library.js"></script>
+    <script src="comments.js"></script>
     <script src="portal.js"></script>
   </body>
 </html>

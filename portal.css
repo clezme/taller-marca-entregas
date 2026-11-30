@@ -276,3 +276,23 @@ summary:focus-visible {
 .primary-actions a {
   color: var(--ink);
 }
+.management h1 {font-size:clamp(40px,6vw,72px)}
+.management h2 {margin:14px 0}
+.management form,.management .toolbar,.admin-head {display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0;padding:14px 0;border-top:1px solid var(--line)}
+.management label,.conversation label {display:grid;gap:5px;min-width:0}
+.management input,.management select,.conversation textarea,.conversation input {box-sizing:border-box;max-width:100%;padding:8px;border:1px solid var(--line);font:inherit}
+.management #login {max-width:540px;display:grid;align-items:start}
+#groups {margin:16px 0}
+#groups [aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.files.cards {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.files.cards .file {display:flex;flex-direction:column;align-items:start;border:1px solid var(--line);padding:14px;min-width:0}
+.management .files .file strong {overflow-wrap:anywhere}
+.drop {padding:15px;border:1px dashed var(--muted)}
+.conversation {grid-column:1/-1;width:100%;padding:4px 0}
+.conversation form {display:grid;gap:7px}
+.conversation article {border-left:2px solid var(--line);padding-left:12px;margin:10px 0;overflow-wrap:anywhere}
+.conversation article[data-reply] {margin-left:18px}
+.conversation summary {cursor:pointer}
+.conversation p {white-space:pre-wrap;margin:3px 0}
+main[aria-busy=true] {cursor:progress}
+@media(max-width:650px){.management .toolbar,.admin-head{align-items:stretch;flex-direction:column}.management .file{grid-template-columns:36px minmax(0,1fr)}.management .file .primary-actions{grid-column:2}}
